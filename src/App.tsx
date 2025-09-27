@@ -16,6 +16,53 @@ export default function App() {
   const [navbarVisible, setNavbarVisible] = useState(false);
 
   useEffect(() => {
+    // Set dynamic comic book favicon
+    const setFavicon = () => {
+      const faviconSvg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+          <defs>
+            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#FFFF00;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#FF0000;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <!-- Background circle -->
+          <circle cx="16" cy="16" r="15" fill="url(#grad1)" stroke="#000" stroke-width="2"/>
+          <!-- Inner tech circle -->
+          <circle cx="16" cy="16" r="11" fill="#000" stroke="#FFFF00" stroke-width="1"/>
+          <!-- SM initials -->
+          <text x="16" y="12" text-anchor="middle" font-family="Arial Black" font-size="8" fill="#FFFF00" font-weight="bold">SM</text>
+          <!-- Lightning bolt -->
+          <path d="M12 18 L16 14 L14 14 L18 10 L14 14 L16 14 L12 18 Z" fill="#FFFF00"/>
+          <!-- Tech dots -->
+          <circle cx="8" cy="8" r="1" fill="#FF0000"/>
+          <circle cx="24" cy="8" r="1" fill="#FF0000"/>
+          <circle cx="8" cy="24" r="1" fill="#FF0000"/>
+          <circle cx="24" cy="24" r="1" fill="#FF0000"/>
+        </svg>
+      `;
+      
+      const favicon = `data:image/svg+xml;base64,${btoa(faviconSvg)}`;
+      
+      // Remove existing favicon
+      const existingFavicon = document.querySelector('link[rel="icon"]');
+      if (existingFavicon) {
+        existingFavicon.remove();
+      }
+      
+      // Add new favicon
+      const link = document.createElement('link');
+      link.rel = 'icon';
+      link.type = 'image/svg+xml';
+      link.href = favicon;
+      document.head.appendChild(link);
+      
+      // Also set the document title
+      document.title = 'Swee Ming | Tech Superhero Portfolio';
+    };
+
+    setFavicon();
+
     const handleScroll = () => {
       setShowScrollTop(window.scrollY > 300);
       // Save scroll position to sessionStorage for page refresh persistence
